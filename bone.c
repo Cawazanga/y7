@@ -1,8 +1,15 @@
 #include <complex.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-int vars[64];
+typedef struct {
+    const char *name;
+    int value;
+    int index;
+} var;
+
+var vars[64];
 int countvar;
 
 void put(char *arg) {
@@ -22,12 +29,20 @@ void ret(char *arg) {
 }
 
 void newvar(char *arg) {
-    vars[countvar] = atoi(arg);
+    int value;
+    char *namevar;
+    namevar = malloc(3);
+    sscanf(arg, "%s = %d", namevar, &value);
+    vars[countvar].value = value;
+    vars[countvar].index = countvar;
+    vars[countvar].name = namevar;
     countvar++;
 }
 
 void putvar(char *arg) {
-    printf("%d", vars[atoi(arg)]);
+    for (int i = 0; i < countvar; i++)
+        if (strcmp(vars[i].name, arg) == 0)
+            printf("%d", vars[i].value);
 }
 
 typedef struct {
@@ -48,8 +63,8 @@ instr comms[] = {
 int main() {
     comms[0].func("Hello, World!");
     comms[2].func(0);
-    comms[4].func("1077");
-    comms[5].func("0");
+    comms[4].func("abc = 100");
+    comms[5].func("abc");
     comms[2].func(0);
     comms[3].func("0");
 }
