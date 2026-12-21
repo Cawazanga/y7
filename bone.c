@@ -66,5 +66,9 @@ int main() {
     comms[4].func("abc = 100");
     comms[5].func("abc");
     comms[2].func(0);
+    comms[0].func("ls is ---");
+    comms[2].func(0);
+    comms[1].func("ls --version");
+    comms[2].func(0);
     comms[3].func("0");
 }
